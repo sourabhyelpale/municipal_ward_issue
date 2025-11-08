@@ -32,13 +32,13 @@ const ReportIssue = () => {
   const states = getStates();
 
   const categories = [
-    t('categories.lighting'),
-    t('categories.waste'),
-    t('categories.road'),
-    t('categories.water'),
-    t('categories.drainage'),
-    t('categories.property'),
-    t('categories.other')
+    t('lighting'),
+    t('waste'),
+    t('road'),
+    t('water'),
+    t('drainage'),
+    t('property'),
+    t('other')
   ];
 
   useEffect(() => {
@@ -84,7 +84,7 @@ const ReportIssue = () => {
     
     if (!formData.title || !formData.description || !formData.category || !formData.location || 
         !formData.state || !formData.district || !formData.city || !formData.ward) {
-      alert(t('issue.required'));
+      alert(t('required'));
       return;
     }
 
@@ -102,7 +102,7 @@ const ReportIssue = () => {
     <>
       <Navbar bg="primary" variant="dark" className="shadow-sm">
         <Container>
-          <Navbar.Brand>{t('login.title')}</Navbar.Brand>
+          <Navbar.Brand>{t('title')}</Navbar.Brand>
           <Nav className="ms-auto d-flex align-items-center gap-2">
             <LanguageSwitcher />
             <Button 
@@ -111,7 +111,7 @@ const ReportIssue = () => {
               onClick={() => navigate('/citizen')}
             >
               <ArrowLeft size={16} className="me-1" />
-              {t('common.back')}
+              {t('back')}
             </Button>
           </Nav>
         </Container>
@@ -122,43 +122,43 @@ const ReportIssue = () => {
           <Col md={8} lg={7}>
             <Card className="shadow-lg border-0">
               <Card.Body className="p-4">
-                <h3 className="mb-4 text-center">{t('issue.reportNew')}</h3>
+                <h3 className="mb-4 text-center">{t('reportNew')}</h3>
                 
                 <Form onSubmit={handleSubmit}>
                   <Form.Group className="mb-3">
-                    <Form.Label>{t('issue.title')} *</Form.Label>
+                    <Form.Label>{t('title')} *</Form.Label>
                     <Form.Control
                       type="text"
                       name="title"
                       value={formData.title}
                       onChange={handleChange}
-                      placeholder={t('issue.titlePlaceholder')}
+                      placeholder={t('titlePlaceholder')}
                       required
                     />
                   </Form.Group>
 
                   <Form.Group className="mb-3">
-                    <Form.Label>{t('issue.description')} *</Form.Label>
+                    <Form.Label>{t('description')} *</Form.Label>
                     <Form.Control
                       as="textarea"
                       rows={4}
                       name="description"
                       value={formData.description}
                       onChange={handleChange}
-                      placeholder={t('issue.descriptionPlaceholder')}
+                      placeholder={t('descriptionPlaceholder')}
                       required
                     />
                   </Form.Group>
 
                   <Form.Group className="mb-3">
-                    <Form.Label>{t('issue.category')} *</Form.Label>
+                    <Form.Label>{t('category')} *</Form.Label>
                     <Form.Select
                       name="category"
                       value={formData.category}
                       onChange={handleChange}
                       required
                     >
-                      <option value="">{t('issue.selectCategory')}</option>
+                      <option value="">{t('selectCategory')}</option>
                       {categories.map((cat, idx) => (
                         <option key={idx} value={cat}>{cat}</option>
                       ))}
@@ -168,14 +168,14 @@ const ReportIssue = () => {
                   <Row>
                     <Col md={6}>
                       <Form.Group className="mb-3">
-                        <Form.Label>{t('login.selectState')} *</Form.Label>
+                        <Form.Label>{t('selectState')} *</Form.Label>
                         <Form.Select
                           name="state"
                           value={formData.state}
                           onChange={handleChange}
                           required
                         >
-                          <option value="">{t('login.selectState')}</option>
+                          <option value="">{t('selectState')}</option>
                           {states.map(state => (
                             <option key={state} value={state}>{state}</option>
                           ))}
@@ -185,7 +185,7 @@ const ReportIssue = () => {
 
                     <Col md={6}>
                       <Form.Group className="mb-3">
-                        <Form.Label>{t('login.selectDistrict')} *</Form.Label>
+                        <Form.Label>{t('selectDistrict')} *</Form.Label>
                         <Form.Select
                           name="district"
                           value={formData.district}
@@ -193,7 +193,7 @@ const ReportIssue = () => {
                           disabled={!formData.state}
                           required
                         >
-                          <option value="">{t('login.selectDistrict')}</option>
+                          <option value="">{t('selectDistrict')}</option>
                           {districts.map(district => (
                             <option key={district} value={district}>{district}</option>
                           ))}
@@ -203,7 +203,7 @@ const ReportIssue = () => {
 
                     <Col md={6}>
                       <Form.Group className="mb-3">
-                        <Form.Label>{t('login.selectCity')} *</Form.Label>
+                        <Form.Label>{t('selectCity')} *</Form.Label>
                         <Form.Select
                           name="city"
                           value={formData.city}
@@ -211,7 +211,7 @@ const ReportIssue = () => {
                           disabled={!formData.district}
                           required
                         >
-                          <option value="">{t('login.selectCity')}</option>
+                          <option value="">{t('selectCity')}</option>
                           {cities.map(city => (
                             <option key={city} value={city}>{city}</option>
                           ))}
@@ -221,7 +221,7 @@ const ReportIssue = () => {
 
                     <Col md={6}>
                       <Form.Group className="mb-3">
-                        <Form.Label>{t('login.selectWard')} *</Form.Label>
+                        <Form.Label>{t('selectWard')} *</Form.Label>
                         <Form.Select
                           name="ward"
                           value={formData.ward}
@@ -229,7 +229,7 @@ const ReportIssue = () => {
                           disabled={!formData.city}
                           required
                         >
-                          <option value="">{t('login.selectWard')}</option>
+                          <option value="">{t('selectWard')}</option>
                           {wards.map(ward => (
                             <option key={ward} value={ward}>{ward}</option>
                           ))}
@@ -239,27 +239,27 @@ const ReportIssue = () => {
                   </Row>
 
                   <Form.Group className="mb-3">
-                    <Form.Label>{t('issue.location')} *</Form.Label>
+                    <Form.Label>{t('location')} *</Form.Label>
                     <Form.Control
                       type="text"
                       name="location"
                       value={formData.location}
                       onChange={handleChange}
-                      placeholder={t('issue.locationPlaceholder')}
+                      placeholder={t('locationPlaceholder')}
                       required
                     />
                   </Form.Group>
 
                   <Form.Group className="mb-4">
-                    <Form.Label>{t('issue.priority')}</Form.Label>
+                    <Form.Label>{t('priority')}</Form.Label>
                     <Form.Select
                       name="priority"
                       value={formData.priority}
                       onChange={handleChange}
                     >
-                      <option value="low">{t('issue.low')}</option>
-                      <option value="medium">{t('issue.medium')}</option>
-                      <option value="high">{t('issue.high')}</option>
+                      <option value="low">{t('ow')}</option>
+                      <option value="medium">{t('medium')}</option>
+                      <option value="high">{t('high')}</option>
                     </Form.Select>
                   </Form.Group>
 
@@ -271,14 +271,14 @@ const ReportIssue = () => {
                   <div className="d-grid gap-2 mt-4">
                     <Button type="submit" variant="primary" size="lg" className="d-flex align-items-center justify-content-center gap-2">
                       <Send size={20} />
-                      {t('issue.submit')}
+                      {t('submit')}
                     </Button>
                     <Button 
                       type="button" 
                       variant="outline-secondary" 
                       onClick={() => navigate('/citizen')}
                     >
-                      {t('issue.cancel')}
+                      {t('cancel')}
                     </Button>
                   </div>
                 </Form>
